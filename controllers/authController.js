@@ -4,7 +4,7 @@ const jwt = require("jsonwebtoken");
 
 const prisma = new PrismaClient();
 
-const JWT_SECRET = "mysecretkey";
+const JWT_SECRET = process.env.JWT_SECRET;
 
 // Register
 exports.register = async (req, res) => {
@@ -21,9 +21,11 @@ exports.register = async (req, res) => {
       },
     });
 
-    res.json({
+    const { password: _, ...userWithoutpassword } = user;
+
+    res.status(201).json({
       message: "User registered successfully",
-      user,
+      user: userWithoutpassword,
     });
   } catch (error) {
     res.status(500).json({
@@ -47,10 +49,7 @@ exports.login = async (req, res) => {
       });
     }
 
-    const isValid = await bcrypt.compare(
-      password,
-      user.password
-    );
+    const isValid = await bcrypt.compare(password, user.password);
 
     if (!isValid) {
       return res.status(401).json({
@@ -66,7 +65,7 @@ exports.login = async (req, res) => {
       JWT_SECRET,
       {
         expiresIn: "1h",
-      }
+      },
     );
 
     res.json({

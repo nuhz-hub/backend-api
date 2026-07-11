@@ -49,7 +49,6 @@ app.post("/assessment", async (req, res) => {
     });
 
     console.log("Response sent.");
-    
   } catch (error) {
     console.error("BACKEND ERROR:", error);
 
