@@ -5,18 +5,6 @@ const prisma = new PrismaClient();
 
 exports.getUsers = async (req, res) => {
   try {
-    res.json({
-      message: "profile loaded successfully",
-      user: req.user,
-    });
-  } catch (error) {
-    res.status(500).json({
-      error: error.message,
-    });
-  }
-};
-exports.getUsers = async (req, res) => {
-  try {
     const users = await prisma.user.findMany();
 
     res.json(users);
@@ -113,9 +101,26 @@ exports.deleteUser = async (req, res) => {
 
 exports.getProfile = async (req, res) => {
   try {
+    const user = await prisma.user.findUnique({
+      where: {
+        id: req.user.userId,
+      },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+      },
+    });
+
+    if (!user) {
+      return res.status(404).json({
+        message: "User not found",
+      });
+    }
+
     res.json({
       message: "Profile loaded successfully",
-      user: req.user,
+      user,
     });
   } catch (error) {
     res.status(500).json({
