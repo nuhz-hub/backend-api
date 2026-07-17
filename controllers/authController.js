@@ -34,14 +34,20 @@ exports.register = async (req, res) => {
   }
 };
 
-// Login
+// login
 exports.login = async (req, res) => {
   try {
+    console.log("LOGIN START");
+
+    console.log("About to query Prisma...");
     const { email, password } = req.body;
 
     const user = await prisma.user.findUnique({
       where: { email },
     });
+    console.log("Query completed.");
+
+    console.log("User found:", user);
 
     if (!user) {
       return res.status(404).json({
@@ -73,6 +79,8 @@ exports.login = async (req, res) => {
       token,
     });
   } catch (error) {
+    console.error("LOGIN ERROR:", error);
+
     res.status(500).json({
       error: error.message,
     });

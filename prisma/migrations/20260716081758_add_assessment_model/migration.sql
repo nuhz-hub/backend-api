@@ -1,0 +1,11 @@
+-- CreateTable
+CREATE TABLE "Assessment" (
+    "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    "question" TEXT NOT NULL,
+    "answer" TEXT NOT NULL,
+    "score" INTEGER NOT NULL,
+    "feedback" TEXT NOT NULL,
+    "createdAT" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "userID" INTEGER NOT NULL,
+    CONSTRAINT "Assessment_userID_fkey" FOREIGN KEY ("userID") REFERENCES "User" ("id") ON DELETE RESTRICT ON UPDATE CASCADE
+);

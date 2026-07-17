@@ -1,6 +1,7 @@
 const jwt = require("jsonwebtoken");
 
 const JWT_SECRET = process.env.JWT_SECRET;
+console.log("JWT_SECRET exists:", !!JWT_SECRET);
 
 function authMiddleware(req, res, next) {
   const authHeader = req.headers.authorization;
